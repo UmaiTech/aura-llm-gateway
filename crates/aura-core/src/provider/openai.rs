@@ -15,7 +15,10 @@ use serde::{Deserialize, Serialize};
 use tracing::{debug, error, instrument, warn};
 
 use super::cache::{openai_compatible_usage, prompt_cache_key, PromptTokensDetails};
+use super::openai_ws::{self, OpenAIWsDecoder};
 use super::{EventStream, Provider, ProviderError};
+use crate::transport::{self, SessionPool, TransportMode};
+use std::sync::Arc;
 
 /// OpenAI API base URL
 const OPENAI_API_BASE: &str = "https://api.openai.com/v1";
@@ -67,6 +70,8 @@ pub struct OpenAIProvider {
     client: Client,
     api_key: String,
     base_url: String,
+    /// Pooled WebSocket sessions when running in WebSocket mode.
+    websocket: Option<Arc<SessionPool>>,
 }
 
 impl OpenAIProvider {
@@ -76,6 +81,7 @@ impl OpenAIProvider {
             client: Client::new(),
             api_key: api_key.into(),
             base_url: OPENAI_API_BASE.to_string(),
+            websocket: None,
         }
     }
 
@@ -85,7 +91,58 @@ impl OpenAIProvider {
             client: Client::new(),
             api_key: api_key.into(),
             base_url: base_url.into(),
+            websocket: None,
         }
+    }
+
+    /// Choose how requests reach OpenAI.
+    ///
+    /// [`TransportMode::WebSocket`] sends turns over pooled
+    /// [WebSocket mode](https://developers.openai.com/api/docs/guides/websocket-mode)
+    /// connections to the Responses API. Requests that need logprobs
+    /// (logprobs-based validation) still use HTTP Chat Completions, which
+    /// is the only path that returns them today.
+    pub fn with_transport(mut self, mode: TransportMode) -> Self {
+        self.websocket = match mode {
+            TransportMode::Http => None,
+            TransportMode::WebSocket => {
+                Some(openai_ws::session_pool(&self.base_url, &self.api_key))
+            }
+        };
+        self
+    }
+
+    /// The transport this provider uses for requests that support it.
+    pub fn transport(&self) -> TransportMode {
+        if self.websocket.is_some() {
+            TransportMode::WebSocket
+        } else {
+            TransportMode::Http
+        }
+    }
+
+    /// The WebSocket pool to use for `request`, if any.
+    fn websocket_for(&self, request: &CreateResponseRequest) -> Option<&Arc<SessionPool>> {
+        let pool = self.websocket.as_ref()?;
+        if logprobs_settings(request).0 == Some(true) {
+            debug!("Request needs logprobs; using HTTP instead of WebSocket");
+            return None;
+        }
+        Some(pool)
+    }
+
+    /// Start one turn over a pooled WebSocket session.
+    fn websocket_stream(
+        &self,
+        pool: &Arc<SessionPool>,
+        request: &CreateResponseRequest,
+    ) -> EventStream {
+        transport::run_turn(
+            pool.clone(),
+            openai_ws::build_response_create(request),
+            OpenAIWsDecoder::new(&request.model),
+            openai_ws::FRAME_TIMEOUT,
+        )
     }
 
     /// Transform Open Responses request to OpenAI format
@@ -265,37 +322,7 @@ impl OpenAIProvider {
             },
         });
 
-        // Determine if we need logprobs based on validation config.
-        // OpenAI rejects top_logprobs unless logprobs is also true, so we only
-        // send top_logprobs when logprobs is enabled.
-        let (logprobs, top_logprobs) = if let Some(ref validation) = request.validation {
-            match validation.strategy {
-                ValidationStrategy::Logprobs | ValidationStrategy::ConfidenceThreshold => {
-                    let include = validation.include_logprobs.unwrap_or(true);
-                    if include {
-                        let top = validation.top_logprobs.unwrap_or(5).min(20);
-                        (Some(true), Some(top))
-                    } else {
-                        (Some(false), None)
-                    }
-                }
-                ValidationStrategy::BestOfN | ValidationStrategy::SelfConsistency => {
-                    // Also enable logprobs for selection if highest confidence is used
-                    if validation.selection
-                        == Some(aura_types::SelectionCriteria::HighestConfidence)
-                        || validation.selection
-                            == Some(aura_types::SelectionCriteria::LowestPerplexity)
-                    {
-                        (Some(true), Some(5))
-                    } else {
-                        (None, None)
-                    }
-                }
-                _ => (None, None),
-            }
-        } else {
-            (None, None)
-        };
+        let (logprobs, top_logprobs) = logprobs_settings(request);
 
         OpenAIRequest {
             model: request.model.clone(),
@@ -471,6 +498,40 @@ impl OpenAIProvider {
     }
 }
 
+/// `(logprobs, top_logprobs)` to request for this call, from its
+/// validation config.
+fn logprobs_settings(request: &CreateResponseRequest) -> (Option<bool>, Option<u8>) {
+    // Determine if we need logprobs based on validation config.
+    // OpenAI rejects top_logprobs unless logprobs is also true, so we only
+    // send top_logprobs when logprobs is enabled.
+    if let Some(ref validation) = request.validation {
+        match validation.strategy {
+            ValidationStrategy::Logprobs | ValidationStrategy::ConfidenceThreshold => {
+                let include = validation.include_logprobs.unwrap_or(true);
+                if include {
+                    let top = validation.top_logprobs.unwrap_or(5).min(20);
+                    (Some(true), Some(top))
+                } else {
+                    (Some(false), None)
+                }
+            }
+            ValidationStrategy::BestOfN | ValidationStrategy::SelfConsistency => {
+                // Also enable logprobs for selection if highest confidence is used
+                if validation.selection == Some(aura_types::SelectionCriteria::HighestConfidence)
+                    || validation.selection == Some(aura_types::SelectionCriteria::LowestPerplexity)
+                {
+                    (Some(true), Some(5))
+                } else {
+                    (None, None)
+                }
+            }
+            _ => (None, None),
+        }
+    } else {
+        (None, None)
+    }
+}
+
 #[async_trait]
 impl Provider for OpenAIProvider {
     fn name(&self) -> &str {
@@ -483,6 +544,11 @@ impl Provider for OpenAIProvider {
 
     #[instrument(skip(self, request), fields(model = %request.model))]
     async fn complete(&self, request: CreateResponseRequest) -> Result<Response, ProviderError> {
+        if let Some(pool) = self.websocket_for(&request) {
+            debug!(model = %request.model, "Sending request to OpenAI over WebSocket");
+            return transport::collect_response(self.websocket_stream(pool, &request)).await;
+        }
+
         let model = request.model.clone();
         let oai_request = self.transform_request(&request);
 
@@ -516,6 +582,11 @@ impl Provider for OpenAIProvider {
         &self,
         request: CreateResponseRequest,
     ) -> Result<EventStream, ProviderError> {
+        if let Some(pool) = self.websocket_for(&request) {
+            debug!(model = %request.model, "Starting streaming request to OpenAI over WebSocket");
+            return Ok(self.websocket_stream(pool, &request));
+        }
+
         let model = request.model.clone();
         let mut oai_request = self.transform_request(&request);
         oai_request.stream = Some(true);
@@ -1336,5 +1407,28 @@ mod tests {
         let usage = usage.expect("completed usage");
         assert_eq!(usage.input_tokens, 3000);
         assert_eq!(usage.cached_tokens, Some(2048));
+    }
+
+    #[test]
+    fn test_websocket_transport_is_opt_in_and_skips_logprobs_requests() {
+        let http = OpenAIProvider::new("sk-test");
+        assert_eq!(http.transport(), TransportMode::Http);
+        let plain = CreateResponseRequest::text("gpt-6-astra", "Hi");
+        assert!(http.websocket_for(&plain).is_none());
+
+        let ws = OpenAIProvider::new("sk-test").with_transport(TransportMode::WebSocket);
+        assert_eq!(ws.transport(), TransportMode::WebSocket);
+        assert!(ws.websocket_for(&plain).is_some());
+
+        let with_logprobs = CreateResponseRequest::text("gpt-6-astra", "Hi").with_validation(
+            aura_types::ValidationConfig {
+                strategy: ValidationStrategy::Logprobs,
+                ..Default::default()
+            },
+        );
+        assert!(
+            ws.websocket_for(&with_logprobs).is_none(),
+            "logprobs are only returned over HTTP"
+        );
     }
 }

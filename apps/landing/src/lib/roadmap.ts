@@ -110,6 +110,16 @@ function released(
 export const ROADMAP: RoadmapItem[] = [
   // ── Merged to main, not in a release yet ──────────────────────────────
   {
+    id: 'openai-websocket-mode',
+    title: 'OpenAI WebSocket mode',
+    status: 'merged-unreleased',
+    area: 'providers',
+    description:
+      'The gateway can keep persistent WebSocket connections to OpenAI open and reuse them turn after turn, cutting connection overhead for agents that make many short calls. Opt in with one setting; other providers can use the same connection layer later.',
+    evidenceLinks: [pr(265)],
+    issueRefs: ['#264'],
+  },
+  {
     id: 'catalog-nov-2026',
     title: 'November 2026 model catalog refresh',
     status: 'merged-unreleased',
