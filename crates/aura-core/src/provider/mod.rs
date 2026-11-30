@@ -13,6 +13,7 @@ mod huggingface;
 mod mistral;
 mod ollama;
 mod openai;
+mod openai_ws;
 pub mod sse;
 mod together;
 

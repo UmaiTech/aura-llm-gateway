@@ -16,6 +16,7 @@ pub mod redis;
 pub mod router;
 pub mod settings;
 pub mod state;
+pub mod transport;
 pub mod validation;
 
 pub use cache::{CacheError, CacheHit, CacheStats, ResponseCache};
