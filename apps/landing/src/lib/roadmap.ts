@@ -116,7 +116,7 @@ export const ROADMAP: RoadmapItem[] = [
     area: 'models',
     description:
       'GPT-6.2 Astra and Sol, Gemini 4 Neon and Carbon, plus new open-weight models on Together AI and Fireworks AI, routable through the gateway with up-to-date pricing.',
-    evidenceLinks: [UNRELEASED],
+    evidenceLinks: [pr(266)],
   },
   {
     id: 'catalog-nov-2026',
