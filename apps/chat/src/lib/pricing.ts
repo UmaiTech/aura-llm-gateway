@@ -15,8 +15,10 @@ export interface ModelPricing {
 // Hardcoded reference prices — fallback only. Kept current-ish by hand; the
 // live values from /api/pricing take precedence once loaded.
 export const FALLBACK_PRICING: Record<string, ModelPricing> = {
-  // OpenAI — 2026 lineup (refreshed 2026-11-15). Sol is promo-priced
+  // OpenAI — 2026 lineup (refreshed 2026-12-01). GPT-5.6 Sol is promo-priced
   // through 2026-11-21; 'gpt-5.6' is OpenAI's alias for Sol.
+  'gpt-6.2-astra': { inputPerMillion: 8.00, outputPerMillion: 40.00 },
+  'gpt-6.2-sol': { inputPerMillion: 2.00, outputPerMillion: 10.00 },
   'gpt-6.1-terra': { inputPerMillion: 1.00, outputPerMillion: 5.00 },
   'gpt-6.1-sol': { inputPerMillion: 2.00, outputPerMillion: 10.00 },
   'gpt-6-sol': { inputPerMillion: 2.00, outputPerMillion: 10.00 },
@@ -65,10 +67,14 @@ export const FALLBACK_PRICING: Record<string, ModelPricing> = {
   // when Google publishes 3.x GA pricing.
   // 3.6/3.7/3.8 Flash are Google's introductory price through 2026-12-31
   // ($1.50 / $7.50 standard from 2027-01-01).
-  // Gemini 4 Argon: introductory price through 2026-11-30 ($4 / $20 from 2026-12-01).
-  // Gemini 4 Hydrogen (GA 2026-11-12): no scheduled price change reported.
+  // Gemini 4 Argon and Carbon: standard $4 / $20 from 2026-12-01 (their
+  // $2 / $10 introductory price ended 2026-11-30).
+  // Gemini 4 Neon (2026-11-18) and Hydrogen (GA 2026-11-12): no scheduled
+  // price change reported.
+  'gemini-4-neon': { inputPerMillion: 3.00, outputPerMillion: 15.00 },
   'gemini-4-hydrogen': { inputPerMillion: 1.50, outputPerMillion: 7.50 },
-  'gemini-4-argon': { inputPerMillion: 2.00, outputPerMillion: 10.00 },
+  'gemini-4-carbon': { inputPerMillion: 4.00, outputPerMillion: 20.00 },
+  'gemini-4-argon': { inputPerMillion: 4.00, outputPerMillion: 20.00 },
   'gemini-3.8-flash': { inputPerMillion: 0.75, outputPerMillion: 3.75 },
   'gemini-3.7-flash': { inputPerMillion: 0.75, outputPerMillion: 3.75 },
   'gemini-3.6-flash': { inputPerMillion: 0.75, outputPerMillion: 3.75 },
@@ -84,6 +90,7 @@ export const FALLBACK_PRICING: Record<string, ModelPricing> = {
   // Fireworks AI — serverless open-weight catalog (captured 2026-06-28).
   // Model IDs are namespaced as accounts/fireworks/models/<slug>; kept in
   // sync with cost.rs seed prices. Live values from /api/pricing win.
+  'accounts/fireworks/models/kimi-k3p1-pro': { inputPerMillion: 2.00, outputPerMillion: 10.00 },
   'accounts/fireworks/models/deepseek-v4p1-flash-1017': { inputPerMillion: 0.30, outputPerMillion: 1.20 },
   'accounts/fireworks/models/glm-5p2': { inputPerMillion: 1.40, outputPerMillion: 4.40 },
   'accounts/fireworks/models/kimi-k2p6': { inputPerMillion: 1.20, outputPerMillion: 4.50 },

@@ -24,6 +24,8 @@ export const KnownModels = {
   AUTO_QUALITY: 'auto:quality',
 
   // OpenAI (newest line first)
+  GPT_6_2_ASTRA: 'gpt-6.2-astra',
+  GPT_6_2_SOL: 'gpt-6.2-sol',
   GPT_6_1_TERRA: 'gpt-6.1-terra',
   GPT_6_1_SOL: 'gpt-6.1-sol',
   GPT_6_SOL: 'gpt-6-sol',
@@ -53,7 +55,9 @@ export const KnownModels = {
   CLAUDE_HAIKU_4_5: 'claude-haiku-4-5-20251001',
 
   // Google
+  GEMINI_4_NEON: 'gemini-4-neon',
   GEMINI_4_HYDROGEN: 'gemini-4-hydrogen',
+  GEMINI_4_CARBON: 'gemini-4-carbon',
   GEMINI_4_ARGON: 'gemini-4-argon',
   GEMINI_3_8_FLASH: 'gemini-3.8-flash',
   GEMINI_3_7_FLASH: 'gemini-3.7-flash',
@@ -64,6 +68,7 @@ export const KnownModels = {
 
   // Fireworks AI — serverless open-weight catalog (see gateway issue #209).
   // IDs are namespaced as accounts/fireworks/models/<slug>.
+  FIREWORKS_KIMI_K3P1_PRO: 'accounts/fireworks/models/kimi-k3p1-pro',
   FIREWORKS_DEEPSEEK_V4P1_FLASH: 'accounts/fireworks/models/deepseek-v4p1-flash-1017',
   FIREWORKS_GLM_5P2: 'accounts/fireworks/models/glm-5p2',
   FIREWORKS_KIMI_K2P6: 'accounts/fireworks/models/kimi-k2p6',

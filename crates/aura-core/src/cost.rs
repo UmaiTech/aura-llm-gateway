@@ -124,8 +124,20 @@ impl CostCalculator {
         let mut pricing = HashMap::new();
 
         // =================================================================
-        // OpenAI pricing (as of November 2026)
+        // OpenAI pricing (as of December 2026)
         // =================================================================
+
+        // GPT-6.2 Astra / Sol (2026-11-17). Both bill cache reads at 5% of
+        // input; prompts over 272K input tokens bill at a surcharge (not
+        // modelled here).
+        pricing.insert(
+            "gpt-6.2-astra".to_string(),
+            ModelPricing::new(8.00, 40.00).with_cached(0.40),
+        );
+        pricing.insert(
+            "gpt-6.2-sol".to_string(),
+            ModelPricing::new(2.00, 10.00).with_cached(0.10),
+        );
 
         // GPT-6.1 Terra (2026-10-26): half the GPT-6.1 Sol price, cache reads
         // $0.05; prompts over 272K input tokens bill at a surcharge (not
@@ -476,6 +488,20 @@ impl CostCalculator {
         // and updating $/MTok from https://ai.google.dev/pricing.
         // =================================================================
 
+        // Gemini 4 Neon (2026-11-18; prices as of December 2026). One input
+        // rate across the full 1M window; cache reads $0.15.
+        pricing.insert(
+            "gemini-4-neon".to_string(),
+            ModelPricing::new(3.00, 15.00).with_cached(0.15),
+        );
+
+        // Gemini 4 Carbon (paid API 2026-11-10). Standard rate from
+        // 2026-12-01, after the $2.00 / $10.00 introductory price ended.
+        pricing.insert(
+            "gemini-4-carbon".to_string(),
+            ModelPricing::new(4.00, 20.00).with_cached(0.20),
+        );
+
         // Gemini 4 Hydrogen (GA 2026-11-12; prices as of November 2026).
         // Flash-tier; cache reads $0.075. No scheduled price change reported.
         pricing.insert(
@@ -483,11 +509,11 @@ impl CostCalculator {
             ModelPricing::new(1.50, 7.50).with_cached(0.075),
         );
 
-        // Gemini 4 Argon (GA 2026-10-13). Introductory price through
-        // 2026-11-30; the standard rate from 2026-12-01 is $4.00 / $20.00.
+        // Gemini 4 Argon (GA 2026-10-13). Standard rate from 2026-12-01; the
+        // $2.00 / $10.00 introductory price ended 2026-11-30.
         pricing.insert(
             "gemini-4-argon".to_string(),
-            ModelPricing::new(2.00, 10.00).with_cached(0.10),
+            ModelPricing::new(4.00, 20.00).with_cached(0.20),
         );
 
         // Gemini 3.6 / 3.7 / 3.8 Flash (GA 2026-07-21 / 08-13 / 09-02) and
@@ -632,9 +658,26 @@ impl CostCalculator {
 
         // =================================================================
         // Together AI serverless chat pricing (captured 2026-05-21; new rows
-        // as of November 2026 from https://docs.together.ai/docs/changelog)
+        // as of November / December 2026 from https://docs.together.ai/docs/changelog)
         // Source: https://docs.together.ai/docs/serverless/models
         // =================================================================
+
+        // DeepSeek V4.1 Flash 1017 Fast (2026-11-23), Tencent Hy4
+        // (2026-11-19) and Qwen4 Max (2026-11-17; the 30%-off launch promo
+        // ended, so this is the standard rate). Together publishes cache-read
+        // rates for all three.
+        pricing.insert(
+            "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast".to_string(),
+            ModelPricing::new(0.60, 2.40).with_cached(0.012),
+        );
+        pricing.insert(
+            "tencent/Hy4".to_string(),
+            ModelPricing::new(0.834, 2.501).with_cached(0.042),
+        );
+        pricing.insert(
+            "Qwen/Qwen4-Max".to_string(),
+            ModelPricing::new(1.425, 4.275).with_cached(0.07125),
+        );
 
         // Kimi K3.1 Pro (2026-11-05), DeepSeek V4.1 Flash 1017 (2026-10-18),
         // MiniMax M3.1 Flash (2026-10-22). Together publishes a cache-read
@@ -730,6 +773,14 @@ impl CostCalculator {
         // Source: https://fireworks.ai/pricing (issue #209)
         // Model IDs are namespaced as accounts/fireworks/models/<slug>.
         // =================================================================
+
+        // Kimi K3.1 Pro (created 2026-11-02; as of December 2026), from its
+        // Fireworks model page. The `-us` router is priced higher and is not
+        // in SUPPORTED_MODELS.
+        pricing.insert(
+            "accounts/fireworks/models/kimi-k3p1-pro".to_string(),
+            ModelPricing::new(2.00, 10.00).with_cached(0.20),
+        );
 
         // DeepSeek V4.1 Flash 1017 (2026-10-19; as of November 2026). The
         // `-us` router and `-ultrafast` variants are priced higher and are
@@ -1129,6 +1180,37 @@ mod tests {
         // gpt-6.1-terra: (1000/1M * 1.00) + (500/1M * 5.00) = 0.001 + 0.0025
         let cost = calculator.calculate_cost("gpt-6.1-terra", 1000, 500, None, None);
         assert!((cost.unwrap() - 0.0035).abs() < 0.00001);
+    }
+
+    #[test]
+    fn test_cost_calculator_december_2026_models() {
+        // Every id added in the 2026-12-01 catalog refresh must have a
+        // seed price so cost tracking never silently reports $0 for them.
+        let calculator = CostCalculator::new();
+        for model in [
+            "gpt-6.2-astra",
+            "gpt-6.2-sol",
+            "gemini-4-neon",
+            "gemini-4-carbon",
+            "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast",
+            "tencent/Hy4",
+            "Qwen/Qwen4-Max",
+            "accounts/fireworks/models/kimi-k3p1-pro",
+        ] {
+            assert!(
+                calculator.get_pricing(model).is_some(),
+                "missing seed pricing for {model}"
+            );
+        }
+        // gpt-6.2-astra: (1000/1M * 8.00) + (500/1M * 40.00) = 0.008 + 0.02
+        let cost = calculator.calculate_cost("gpt-6.2-astra", 1000, 500, None, None);
+        assert!((cost.unwrap() - 0.028).abs() < 0.00001);
+        // gemini-4-neon: (1000/1M * 3.00) + (500/1M * 15.00) = 0.003 + 0.0075
+        let cost = calculator.calculate_cost("gemini-4-neon", 1000, 500, None, None);
+        assert!((cost.unwrap() - 0.0105).abs() < 0.00001);
+        // gemini-4-argon moved to its standard $4 / $20 rate on 2026-12-01.
+        let cost = calculator.calculate_cost("gemini-4-argon", 1000, 500, None, None);
+        assert!((cost.unwrap() - 0.014).abs() < 0.00001);
     }
 
     #[test]
