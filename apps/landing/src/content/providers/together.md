@@ -12,6 +12,9 @@ Aura supports [Together AI](https://together.ai), which hosts a large catalogue 
 The provider's `SUPPORTED_MODELS` list mirrors Together's curated serverless catalogue. A few highlights:
 
 ### Large open-weight models
+- **Qwen/Qwen4-Max** — Alibaba's largest Qwen model, 1M context (added 2026-12-01; $1.425 / $4.275 per 1M tokens)
+- **tencent/Hy4** — Tencent's multimodal MoE with image input and tool calling, 1M context (added 2026-12-01; $0.834 / $2.501)
+- **deepseek-ai/DeepSeek-V4.1-Flash-1017-fast** — Faster serving of DeepSeek V4.1 Flash at twice the standard price, 1M context (added 2026-12-01; $0.60 / $2.40)
 - **moonshotai/Kimi-K3.1-Pro** — Moonshot's newest long-context model, 1M context (added 2026-11-15; $2.00 / $10.00 per 1M tokens)
 - **deepseek-ai/DeepSeek-V4.1-Flash-1017** — Fast, low-cost DeepSeek V4.1, 1M context (added 2026-11-15; $0.30 / $1.20)
 - **MiniMaxAI/MiniMax-M3.1-Flash** — MiniMax's cheap 1M-context model (added 2026-11-15; $0.15 / $0.60)
