@@ -110,6 +110,15 @@ function released(
 export const ROADMAP: RoadmapItem[] = [
   // ── Merged to main, not in a release yet ──────────────────────────────
   {
+    id: 'catalog-dec-2026',
+    title: 'December 2026 model catalog refresh',
+    status: 'merged-unreleased',
+    area: 'models',
+    description:
+      'OpenAI GPT-6.3 Astra and GPT-6.2 Astra / Sol plus Google Gemini 4 Neon and Carbon are now routable through the gateway, with seed pricing, SDK constants and playground entries.',
+    evidenceLinks: [UNRELEASED],
+  },
+  {
     id: 'catalog-nov-2026',
     title: 'November 2026 model catalog refresh',
     status: 'merged-unreleased',

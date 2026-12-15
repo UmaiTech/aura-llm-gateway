@@ -38,6 +38,9 @@ class KnownModels(str, Enum):
     AUTO_QUALITY = "auto:quality"
 
     # OpenAI (newest line first)
+    GPT_6_3_ASTRA = "gpt-6.3-astra"
+    GPT_6_2_ASTRA = "gpt-6.2-astra"
+    GPT_6_2_SOL = "gpt-6.2-sol"
     GPT_6_1_TERRA = "gpt-6.1-terra"
     GPT_6_1_SOL = "gpt-6.1-sol"
     GPT_6_SOL = "gpt-6-sol"
@@ -67,6 +70,8 @@ class KnownModels(str, Enum):
     CLAUDE_HAIKU_4_5 = "claude-haiku-4-5-20251001"
 
     # Google
+    GEMINI_4_NEON = "gemini-4-neon"
+    GEMINI_4_CARBON = "gemini-4-carbon"
     GEMINI_4_HYDROGEN = "gemini-4-hydrogen"
     GEMINI_4_ARGON = "gemini-4-argon"
     GEMINI_3_8_FLASH = "gemini-3.8-flash"

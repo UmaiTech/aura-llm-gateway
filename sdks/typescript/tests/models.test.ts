@@ -23,6 +23,12 @@ describe('KnownModels', () => {
     expect(KnownModels.CLAUDE_FABLE_5_2).toBe('claude-fable-5-2')
     expect(KnownModels.GEMINI_4_HYDROGEN).toBe('gemini-4-hydrogen')
     expect(KnownModels.FIREWORKS_DEEPSEEK_V4P1_FLASH).toBe('accounts/fireworks/models/deepseek-v4p1-flash-1017')
+    // December 2026 catalog refresh
+    expect(KnownModels.GPT_6_3_ASTRA).toBe('gpt-6.3-astra')
+    expect(KnownModels.GPT_6_2_ASTRA).toBe('gpt-6.2-astra')
+    expect(KnownModels.GPT_6_2_SOL).toBe('gpt-6.2-sol')
+    expect(KnownModels.GEMINI_4_NEON).toBe('gemini-4-neon')
+    expect(KnownModels.GEMINI_4_CARBON).toBe('gemini-4-carbon')
     expect(KnownModels.GEMINI_3_8_FLASH).toBe('gemini-3.8-flash')
     expect(KnownModels.FIREWORKS_GPT_OSS_20B).toBe('accounts/fireworks/models/gpt-oss-20b')
   })
