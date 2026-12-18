@@ -15,8 +15,11 @@ export interface ModelPricing {
 // Hardcoded reference prices — fallback only. Kept current-ish by hand; the
 // live values from /api/pricing take precedence once loaded.
 export const FALLBACK_PRICING: Record<string, ModelPricing> = {
-  // OpenAI — 2026 lineup (refreshed 2026-11-15). Sol is promo-priced
-  // through 2026-11-21; 'gpt-5.6' is OpenAI's alias for Sol.
+  // OpenAI — 2026 lineup (refreshed 2026-12-15). 'gpt-5.6' is OpenAI's
+  // alias for GPT-5.6 Sol.
+  'gpt-6.3-astra': { inputPerMillion: 8.00, outputPerMillion: 40.00 },
+  'gpt-6.2-astra': { inputPerMillion: 8.00, outputPerMillion: 40.00 },
+  'gpt-6.2-sol': { inputPerMillion: 2.00, outputPerMillion: 10.00 },
   'gpt-6.1-terra': { inputPerMillion: 1.00, outputPerMillion: 5.00 },
   'gpt-6.1-sol': { inputPerMillion: 2.00, outputPerMillion: 10.00 },
   'gpt-6-sol': { inputPerMillion: 2.00, outputPerMillion: 10.00 },
@@ -65,10 +68,14 @@ export const FALLBACK_PRICING: Record<string, ModelPricing> = {
   // when Google publishes 3.x GA pricing.
   // 3.6/3.7/3.8 Flash are Google's introductory price through 2026-12-31
   // ($1.50 / $7.50 standard from 2027-01-01).
-  // Gemini 4 Argon: introductory price through 2026-11-30 ($4 / $20 from 2026-12-01).
-  // Gemini 4 Hydrogen (GA 2026-11-12): no scheduled price change reported.
+  // Gemini 4 Argon / Carbon: introductory price ended 2026-11-30; standard
+  // $4 / $20 from 2026-12-01. Google routes Argon to Carbon from 2026-12-15.
+  // Gemini 4 Neon (2026-11-18) and Hydrogen (GA 2026-11-12): no scheduled
+  // price change reported.
+  'gemini-4-neon': { inputPerMillion: 3.00, outputPerMillion: 15.00 },
+  'gemini-4-carbon': { inputPerMillion: 4.00, outputPerMillion: 20.00 },
   'gemini-4-hydrogen': { inputPerMillion: 1.50, outputPerMillion: 7.50 },
-  'gemini-4-argon': { inputPerMillion: 2.00, outputPerMillion: 10.00 },
+  'gemini-4-argon': { inputPerMillion: 4.00, outputPerMillion: 20.00 },
   'gemini-3.8-flash': { inputPerMillion: 0.75, outputPerMillion: 3.75 },
   'gemini-3.7-flash': { inputPerMillion: 0.75, outputPerMillion: 3.75 },
   'gemini-3.6-flash': { inputPerMillion: 0.75, outputPerMillion: 3.75 },

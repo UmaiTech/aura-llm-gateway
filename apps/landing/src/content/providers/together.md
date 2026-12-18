@@ -24,6 +24,7 @@ The provider's `SUPPORTED_MODELS` list mirrors Together's curated serverless cat
 ### Coder-tuned
 - **Qwen/Qwen3-Coder-480B-A35B-Instruct-FP8** — Largest open coding model on the catalogue
 - **openai/gpt-oss-120b** / **openai/gpt-oss-20b** — OpenAI's open-weight series
+- *Legacy: Together removed openai/gpt-oss-120b from serverless on 2026-12-09 (suggested replacement: zai-org/GLM-5.3-Flash); it now needs a dedicated endpoint.*
 
 ### Lightweight & on-device
 - **meta-llama/Meta-Llama-3-8B-Instruct-Lite** — 8B Llama for cheap high-volume work

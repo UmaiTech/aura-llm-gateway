@@ -27,6 +27,12 @@ def test_fireworks_catalog_exposed() -> None:
         KnownModels.FIREWORKS_DEEPSEEK_V4P1_FLASH
         == "accounts/fireworks/models/deepseek-v4p1-flash-1017"
     )
+    # December 2026 catalog refresh
+    assert KnownModels.GPT_6_3_ASTRA == "gpt-6.3-astra"
+    assert KnownModels.GPT_6_2_ASTRA == "gpt-6.2-astra"
+    assert KnownModels.GPT_6_2_SOL == "gpt-6.2-sol"
+    assert KnownModels.GEMINI_4_NEON == "gemini-4-neon"
+    assert KnownModels.GEMINI_4_CARBON == "gemini-4-carbon"
     assert KnownModels.GEMINI_3_8_FLASH == "gemini-3.8-flash"
     assert KnownModels.FIREWORKS_GPT_OSS_20B == "accounts/fireworks/models/gpt-oss-20b"
 
