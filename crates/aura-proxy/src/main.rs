@@ -182,8 +182,13 @@ impl AppState {
 
         // Register OpenAI provider if API key is configured
         if let Some(api_key) = &config.providers.openai_api_key {
-            info!("Registering OpenAI provider");
-            let openai = Arc::new(OpenAIProvider::new(api_key)) as Arc<dyn Provider>;
+            let transport = config.openai_transport().unwrap_or_else(|err| {
+                warn!(error = %err, "Invalid AURA_OPENAI_TRANSPORT; using http");
+                aura_core::transport::TransportMode::Http
+            });
+            info!(transport = %transport, "Registering OpenAI provider");
+            let openai = Arc::new(OpenAIProvider::new(api_key).with_transport(transport))
+                as Arc<dyn Provider>;
 
             // Map all supported models to this provider
             for model in openai.models() {

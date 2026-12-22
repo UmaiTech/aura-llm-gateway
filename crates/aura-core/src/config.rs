@@ -136,6 +136,11 @@ pub struct ProviderConfig {
     /// OpenAI API key (optional)
     pub openai_api_key: Option<String>,
 
+    /// How the gateway reaches OpenAI: `http` (default, one HTTPS request
+    /// per turn) or `websocket` (pooled WebSocket mode connections to the
+    /// Responses API). Env: `AURA_OPENAI_TRANSPORT`.
+    pub openai_transport: Option<String>,
+
     /// Anthropic API key (optional)
     pub anthropic_api_key: Option<String>,
 
@@ -412,6 +417,11 @@ impl Config {
                 self.providers.openai_api_key = Some(key);
             }
         }
+        if let Ok(transport) = env::var("AURA_OPENAI_TRANSPORT") {
+            if !transport.trim().is_empty() {
+                self.providers.openai_transport = Some(transport);
+            }
+        }
         if let Ok(key) = env::var("ANTHROPIC_API_KEY") {
             if !key.is_empty() {
                 self.providers.anthropic_api_key = Some(key);
@@ -550,6 +560,16 @@ impl Config {
             return Err(ConfigError::NoProviderKeys);
         }
         Ok(())
+    }
+
+    /// The configured OpenAI transport. Unknown values fall back to HTTP;
+    /// the error says why.
+    pub fn openai_transport(&self) -> Result<crate::transport::TransportMode, String> {
+        self.providers
+            .openai_transport
+            .as_deref()
+            .map(str::parse)
+            .unwrap_or(Ok(crate::transport::TransportMode::Http))
     }
 
     /// Returns true if OpenAI is configured

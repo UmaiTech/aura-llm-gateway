@@ -282,3 +282,36 @@ Streaming connections include periodic keep-alive comments to prevent timeouts:
 ```
 
 The default interval is 15 seconds.
+
+## Upstream transport (OpenAI WebSocket mode)
+
+How the gateway talks to the provider is separate from how your client
+talks to the gateway. Clients always use HTTP/SSE as described above.
+
+For OpenAI, the gateway can keep persistent
+[WebSocket mode](https://developers.openai.com/api/docs/guides/websocket-mode)
+connections to the Responses API open and send each turn over one of them,
+instead of opening a new HTTPS request per turn. This removes per-turn
+connection setup, which adds up in agent loops with many short turns.
+
+```bash
+AURA_OPENAI_TRANSPORT=websocket   # default: http
+```
+
+Behaviour in WebSocket mode:
+
+- Connections are pooled (up to 8 idle), reused turn after turn, and
+  retired after 50 minutes, ahead of OpenAI's 60-minute limit.
+- Each turn is sent with `store: false` and the full input, so it works for
+  zero-data-retention organizations.
+- If a reused connection turns out to be closed, or OpenAI reports
+  `websocket_connection_limit_reached`, the turn is retried once on a new
+  connection before any event reaches your client.
+- If your client disconnects mid-stream, that connection is closed rather
+  than returned to the pool.
+- Requests that use logprobs-based validation still go over HTTP, the only
+  path that returns logprobs today.
+
+The transport layer (`aura_core::transport`) is provider-agnostic, so other
+providers with a socket API can use the same pooling and retry logic.
+
