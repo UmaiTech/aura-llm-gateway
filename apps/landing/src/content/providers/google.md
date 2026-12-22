@@ -5,12 +5,15 @@ description: "Gemini models and capabilities through Aura Gateway"
 
 # Google Provider
 
-Aura provides full support for Google's Gemini models, offering industry-leading multimodal capabilities with massive context windows and competitive pricing. Catalog last refreshed 2026-10-15; ids match what Google's `models.list` endpoint serves (the bare `gemini-3-pro` / `gemini-3-flash` ids do not exist upstream).
+Aura provides full support for Google's Gemini models, offering industry-leading multimodal capabilities with massive context windows and competitive pricing. Catalog last refreshed 2026-12-15; ids match what Google's `models.list` endpoint serves (the bare `gemini-3-pro` / `gemini-3-flash` ids do not exist upstream).
 
 ## Supported Models
 
 ### Gemini 4 (Latest)
-- **gemini-4-argon** - Google's most capable model for complex coding, agentic, math and science work (GA 2026-10-13)
+- **gemini-4-neon** - Adapted from Gemini 4 Carbon, balancing depth and efficiency at Flash-like speed (released 2026-11-18; 1M context; paid tier only)
+- **gemini-4-carbon** - Google's model for the hardest long-horizon projects (GA 2026-11-10; 1M context)
+- **gemini-4-hydrogen** - Flash-tier Gemini 4 model for fast, low-cost coding and agent work (GA 2026-11-12; 1M context). Google marks it a short-term release with a minimum 45-day retirement notice
+- **gemini-4-argon** - Complex coding, agentic, math and science work (GA 2026-10-13). *Legacy: from 2026-12-15 Google routes gemini-4-argon requests to gemini-4-carbon.*
 
 ### Gemini 3.x Flash
 - **gemini-3.8-flash** - Newest Flash, tuned for long-horizon coding and autonomous agents (GA 2026-09-02); spends more thinking tokens than 3.7
@@ -26,6 +29,7 @@ Aura provides full support for Google's Gemini models, offering industry-leading
 
 ### Gemini 2.5 Series (GA)
 - **gemini-2.5-pro**, **gemini-2.5-flash**, **gemini-2.5-flash-lite**
+- *Legacy: from 2026-12-01 Google routes gemini-2.5-pro requests to gemini-3.8-flash.*
 
 ### Gemini 2.0 Series
 - **gemini-2.0-flash**, **gemini-2.0-flash-lite** (and their `-001` pins)
@@ -51,11 +55,14 @@ Gemini 1.5 models have been retired by Google and are no longer routable.
 
 ## Pricing
 
-*Prices per 1M tokens (USD), as published 2026-10-15. Gemini 4 Argon is introductory pricing through 2026-11-30; the standard rate from 2026-12-01 is $4.00 / $20.00. Gemini 3.6 / 3.7 / 3.8 Flash are Google's introductory rate through 2026-12-31; the standard rate from 2027-01-01 is $1.50 / $7.50.*
+*Prices per 1M tokens (USD), as published 2026-12-15. Gemini 4 Neon and Hydrogen have no scheduled price change. Gemini 4 Carbon and Argon moved from introductory to standard pricing on 2026-12-01. Gemini 3.6 / 3.7 / 3.8 Flash are Google's introductory rate through 2026-12-31; the standard rate from 2027-01-01 is $1.50 / $7.50.*
 
 | Model | Input | Output | Cached Input |
 |-------|-------|--------|--------------|
-| **gemini-4-argon** | $2.00 | $10.00 | $0.10 |
+| **gemini-4-neon** | $3.00 | $15.00 | $0.15 |
+| **gemini-4-carbon** | $4.00 | $20.00 | $0.20 |
+| **gemini-4-hydrogen** | $1.50 | $7.50 | $0.075 |
+| **gemini-4-argon** | $4.00 | $20.00 | $0.20 |
 | **gemini-3.8-flash** | $0.75 | $3.75 | $0.075 |
 | **gemini-3.7-flash** | $0.75 | $3.75 | $0.075 |
 | **gemini-3.6-flash** | $0.75 | $3.75 | $0.075 |
