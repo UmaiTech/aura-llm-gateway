@@ -54,9 +54,9 @@ export const REPO = 'https://github.com/UmaiTech/aura-llm-gateway'
 
 /** When this file was last checked against CHANGELOG.md, tags and merged PRs. */
 export const RECONCILED = {
-  date: '2026-10-23',
+  date: '2026-12-22',
   /** main commit the release history was reconciled against. */
-  revision: 'c23cb39',
+  revision: '3c23564',
 } as const
 
 export const pr = (n: number): EvidenceLink => ({ label: `#${n}`, href: `${REPO}/pull/${n}` })
@@ -83,7 +83,8 @@ export interface Release {
 }
 
 export const RELEASES: Release[] = [
-  { version: '0.21.2', date: '2026-10-23', tagged: false },
+  { version: '0.22.0', date: '2026-12-22', tagged: false },
+  { version: '0.21.2', date: '2026-10-23', tagged: true },
   { version: '0.21.1', date: '2026-10-23', tagged: true },
   { version: '0.21.0', date: '2026-10-23', tagged: true },
   { version: '0.20.0', date: '2026-10-22', tagged: true },
@@ -109,45 +110,42 @@ function released(
 
 export const ROADMAP: RoadmapItem[] = [
   // ── Merged to main, not in a release yet ──────────────────────────────
-  {
+  // (none: everything merged so far shipped in v0.22.0)
+
+  // ── Released ─────────────────────────────────────────────────────────
+  released('0.22.0', {
     id: 'openai-websocket-mode',
     title: 'OpenAI WebSocket mode',
-    status: 'merged-unreleased',
     area: 'providers',
     description:
       'The gateway can keep persistent WebSocket connections to OpenAI open and reuse them turn after turn, cutting connection overhead for agents that make many short calls. Opt in with one setting; other providers can use the same connection layer later.',
     evidenceLinks: [pr(265)],
     issueRefs: ['#264'],
-  },
-  {
+  }),
+  released('0.22.0', {
     id: 'trace-content-router-training',
     title: 'Trace content and router training status',
-    status: 'merged-unreleased',
     area: 'admin',
     description:
       'With payload capture on, the admin trace view now shows the actual user input, reasoning and answer in each step instead of a "content not stored" note. Each trace also says whether the request is part of the auto-router training data, held out for evaluation, or not used.',
     evidenceLinks: [pr(261)],
-  },
-  {
+  }),
+  released('0.22.0', {
     id: 'catalog-dec-2026',
     title: 'December 2026 model catalog refresh',
-    status: 'merged-unreleased',
     area: 'models',
     description:
       'OpenAI GPT-6.3 Astra and GPT-6.2 Astra / Sol plus Google Gemini 4 Neon and Carbon are now routable through the gateway, with seed pricing, SDK constants and playground entries.',
     evidenceLinks: [pr(267)],
-  },
-  {
+  }),
+  released('0.22.0', {
     id: 'catalog-nov-2026',
     title: 'November 2026 model catalog refresh',
-    status: 'merged-unreleased',
     area: 'models',
     description:
       'New models from OpenAI, Anthropic, Google, Mistral, Together AI and Fireworks AI, routable through the gateway with seed pricing, SDK constants and playground entries.',
     evidenceLinks: [pr(262)],
-  },
-
-  // ── Released ─────────────────────────────────────────────────────────
+  }),
   released('0.21.1', {
     id: 'streaming-fixes',
     title: 'Streaming fixes for Gemini and long answers',
