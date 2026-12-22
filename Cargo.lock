@@ -132,7 +132,7 @@ checksum = "1505bd5d3d116872e7271a6d4e16d81d0c8570876c8de68093a09ac269d8aac0"
 
 [[package]]
 name = "aura-core"
-version = "0.21.2"
+version = "0.22.0"
 dependencies = [
  "aes-gcm",
  "async-trait",
@@ -171,7 +171,7 @@ dependencies = [
 
 [[package]]
 name = "aura-db"
-version = "0.21.2"
+version = "0.22.0"
 dependencies = [
  "aura-types",
  "chrono",
@@ -186,7 +186,7 @@ dependencies = [
 
 [[package]]
 name = "aura-proxy"
-version = "0.21.2"
+version = "0.22.0"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -220,7 +220,7 @@ dependencies = [
 
 [[package]]
 name = "aura-types"
-version = "0.21.2"
+version = "0.22.0"
 dependencies = [
  "cargo-husky",
  "chrono",
@@ -3486,7 +3486,7 @@ checksum = "e48ac77174b19c110a50ab2128b24215ac9cb40e0e12e093fb602d175c569d22"
 dependencies = [
  "bytes",
  "data-encoding",
- "http 1.4.0",
+ "http",
  "httparse",
  "log",
  "rand 0.10.3",
