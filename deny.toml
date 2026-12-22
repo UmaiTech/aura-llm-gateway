@@ -19,6 +19,11 @@ ignore = [
     # via serde_yaml. Parses operator-supplied config only. Review by
     # 2027-01-31; fix is migrating off serde_yaml.
     { id = "RUSTSEC-2024-0449", reason = "unmaintained, no patched release; parses operator config only; review 2027-01-31" },
+    # chrono / humantime — unmaintained (informational, no CVE, no patched
+    # release). chrono is used across our crates and by sqlx 0.8; humantime
+    # wraps it. Fix is migrating to jiff (and a sqlx that supports it).
+    { id = "RUSTSEC-2026-0543", reason = "chrono unmaintained, no patched release; used by sqlx 0.8 and our crates; migrate to jiff; review 2027-03-31" },
+    { id = "RUSTSEC-2026-0542", reason = "humantime unmaintained because it wraps chrono; no patched release; review 2027-03-31" },
 ]
 
 [licenses]

@@ -26,4 +26,15 @@ ignore = [
     # from API requests. Fix: migrate to a safe-Rust parser (serde-saphyr).
     # Review by 2027-01-31.
     "RUSTSEC-2024-0449",
+
+    # RUSTSEC-2026-0459: libsqlite3-sys 0.30 bundles a vulnerable SQLite.
+    # Like rsa above, it is locked only for sqlx-sqlite, which we never
+    # compile (postgres only), so cargo-deny never sees it. The fix
+    # (>=0.39) needs a sqlx major bump.
+    "RUSTSEC-2026-0459",
+
+    # chrono / humantime — unmaintained (informational, no patched release).
+    # Mirrors the deny.toml entries; migrate to jiff. Review by 2027-03-31.
+    "RUSTSEC-2026-0543",
+    "RUSTSEC-2026-0542",
 ]
