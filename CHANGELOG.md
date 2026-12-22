@@ -6,6 +6,10 @@ All notable changes to this project will be documented in this file.
 
 ## [0.22.0] - 2026-12-22
 
+### Bug Fixes
+
+- Patch RUSTSEC advisories failing Cargo Audit and Cargo Deny ([#269](https://github.com/UmaiTech/aura-llm-gateway/pull/269))
+
 ### Features
 
 - November 2026 model catalog refresh ([#262](https://github.com/UmaiTech/aura-llm-gateway/pull/262))
