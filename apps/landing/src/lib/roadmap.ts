@@ -117,7 +117,7 @@ export const ROADMAP: RoadmapItem[] = [
     area: 'models',
     description:
       'Claude Opus 5.6 and Sonnet 5.6, Gemini Helium, Mistral 5 Flash and Nano, and ten new models on Together AI and Fireworks AI are now routable through the gateway, with seed pricing and SDK constants.',
-    evidenceLinks: [UNRELEASED],
+    evidenceLinks: [pr(272)],
   },
 
   // ── Released ─────────────────────────────────────────────────────────
