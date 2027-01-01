@@ -110,7 +110,15 @@ function released(
 
 export const ROADMAP: RoadmapItem[] = [
   // ── Merged to main, not in a release yet ──────────────────────────────
-  // (none: everything merged so far shipped in v0.22.0)
+  {
+    id: 'catalog-jan-2027',
+    title: 'January 2027 model catalog refresh',
+    status: 'merged-unreleased',
+    area: 'models',
+    description:
+      'Claude Opus 5.6 and Sonnet 5.6, Gemini Helium, Mistral 5 Flash and Nano, and ten new models on Together AI and Fireworks AI are now routable through the gateway, with seed pricing and SDK constants.',
+    evidenceLinks: [UNRELEASED],
+  },
 
   // ── Released ─────────────────────────────────────────────────────────
   released('0.22.0', {

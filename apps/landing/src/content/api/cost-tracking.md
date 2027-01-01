@@ -103,7 +103,7 @@ analytics.track('tool_usage', { tools: toolsUsed });
 
 Aura includes up-to-date pricing for all supported models. Prices are per 1 million tokens in USD.
 
-*Last updated: December 2026 (catalog refresh 2026-12-15)*
+*Last updated: January 2027 (catalog refresh 2027-01-01)*
 
 ### OpenAI Models
 
@@ -140,8 +140,10 @@ Aura includes up-to-date pricing for all supported models. Prices are per 1 mill
 | claude-fable-5-2 | $8.00 | $40.00 | $0.20 |
 | claude-fable-5-1 | $10.00 | $50.00 | $0.25 |
 | claude-fable-5 | $10.00 | $50.00 | $1.00 |
+| claude-opus-5-6 | $4.00 | $20.00 | $0.20 |
+| claude-sonnet-5-6 | $2.00 | $10.00 | $0.10 |
 | claude-opus-5-5 | $4.00 | $20.00 | $0.20 |
-| claude-sonnet-5-5 | $2.00 | $10.00 | $0.20 |
+| claude-sonnet-5-5 | $2.00 | $10.00 | $0.10 |
 | claude-haiku-5-5 | $0.10 | $0.50 | $0.01 |
 | claude-opus-5 | $5.00 | $25.00 | $0.50 |
 | claude-sonnet-5 | $2.00 | $10.00 | $0.20 |
@@ -156,17 +158,18 @@ Aura includes up-to-date pricing for all supported models. Prices are per 1 mill
 
 ### Google Models
 
-Gemini 4 Carbon and Argon moved from introductory to standard pricing on 2026-12-01; Google routes Argon requests to Carbon from 2026-12-15. Gemini 3.6 / 3.7 / 3.8 Flash are Google's introductory rate through 2026-12-31 ($1.50 / $7.50 standard from 2027-01-01).
+Gemini 4 Carbon and Argon moved from introductory to standard pricing on 2026-12-01; Google routes Argon requests to Carbon from 2026-12-15. Gemini 3.6 / 3.7 / 3.8 Flash moved from introductory ($0.75 / $3.75) to standard pricing on 2027-01-01.
 
 | Model | Input | Output | Cached Input |
 |-------|-------|--------|--------------|
+| gemini-helium | $1.50 | $7.50 | $0.075 |
 | gemini-4-neon | $3.00 | $15.00 | $0.15 |
 | gemini-4-carbon | $4.00 | $20.00 | $0.20 |
 | gemini-4-hydrogen | $1.50 | $7.50 | $0.075 |
 | gemini-4-argon | $4.00 | $20.00 | $0.20 |
-| gemini-3.8-flash | $0.75 | $3.75 | $0.075 |
-| gemini-3.7-flash | $0.75 | $3.75 | $0.075 |
-| gemini-3.6-flash | $0.75 | $3.75 | $0.075 |
+| gemini-3.8-flash | $1.50 | $7.50 | $0.15 |
+| gemini-3.7-flash | $1.50 | $7.50 | $0.15 |
+| gemini-3.6-flash | $1.50 | $7.50 | $0.15 |
 | gemini-3.5-flash | $0.20 | $0.80 | $0.05 |
 | gemini-3.5-flash-lite | $0.30 | $2.50 | $0.03 |
 | gemini-3.1-pro-preview | $2.50 | $10.00 | $0.625 |
@@ -174,6 +177,25 @@ Gemini 4 Carbon and Argon moved from introductory to standard pricing on 2026-12
 | gemini-2.5-pro | $1.25 | $10.00 | $0.3125 |
 | gemini-2.5-flash | $0.30 | $2.50 | $0.075 |
 | gemini-2.0-flash | $0.10 | $0.40 | $0.025 |
+
+### Mistral, Together AI and Fireworks AI Models
+
+Newest additions only; `crates/aura-core/src/cost.rs` has the full list. Mistral 5 Flash and Nano are in public preview, so their rates may change.
+
+| Model | Input | Output | Cached Input |
+|-------|-------|--------|--------------|
+| mistral-5-flash | $0.21 | $0.60 | $0.025 |
+| mistral-5-nano | $0.105 | $0.30 | $0.0125 |
+| deepseek-ai/DeepSeek-V4.1-Flash-1214 | $0.24 | $0.96 | $0.0048 |
+| stepfun-ai/Step-5 | $1.00 | $2.70 | $0.10 |
+| tencent/Hy4 | $0.834 | $2.501 | $0.042 |
+| accounts/fireworks/models/ultramarine-1p5-flash | $0.30 | $1.00 | $0.03 |
+| accounts/fireworks/models/kimi-k3p2-flash | $0.30 | $1.20 | $0.006 |
+| accounts/fireworks/models/glm-5p4 | $1.40 | $4.40 | $0.26 |
+| accounts/fireworks/models/minimax-m4 | $0.80 | $3.10 | $0.05 |
+| accounts/fireworks/models/deepseek-v4p1-flash-1214 | $0.15 | $0.60 | $0.003 |
+| accounts/fireworks/models/qwen4-max | $1.50 | $4.50 | $0.075 |
+| accounts/fireworks/models/hy4-flash | $0.07 | $0.281 | $0.003 |
 
 ## Cost Calculation
 

@@ -42,10 +42,12 @@ export const FALLBACK_PRICING: Record<string, ModelPricing> = {
   'gpt-4-turbo': { inputPerMillion: 10.00, outputPerMillion: 30.00 },
   'gpt-3.5-turbo': { inputPerMillion: 0.50, outputPerMillion: 1.50 },
 
-  // Anthropic — 2026 lineup (refreshed 2026-11-15)
+  // Anthropic — 2026 lineup (refreshed 2027-01-01)
   'claude-fable-5-2': { inputPerMillion: 8.00, outputPerMillion: 40.00 },
   'claude-fable-5-1': { inputPerMillion: 10.00, outputPerMillion: 50.00 },
   'claude-fable-5': { inputPerMillion: 10.00, outputPerMillion: 50.00 },
+  'claude-opus-5-6': { inputPerMillion: 4.00, outputPerMillion: 20.00 },
+  'claude-sonnet-5-6': { inputPerMillion: 2.00, outputPerMillion: 10.00 },
   'claude-opus-5-5': { inputPerMillion: 4.00, outputPerMillion: 20.00 },
   'claude-sonnet-5-5': { inputPerMillion: 2.00, outputPerMillion: 10.00 },
   'claude-haiku-5-5': { inputPerMillion: 0.10, outputPerMillion: 0.50 },
@@ -66,19 +68,20 @@ export const FALLBACK_PRICING: Record<string, ModelPricing> = {
   // Google — ids match Google's models.list (verified 2026-05-22).
   // Approximate $/MTok numbers from the public pricing page; refresh
   // when Google publishes 3.x GA pricing.
-  // 3.6/3.7/3.8 Flash are Google's introductory price through 2026-12-31
-  // ($1.50 / $7.50 standard from 2027-01-01).
+  // 3.6/3.7/3.8 Flash: introductory price ended 2026-12-31; standard
+  // $1.50 / $7.50 from 2027-01-01. Gemini Helium (GA 2026-12-18) is the same.
   // Gemini 4 Argon / Carbon: introductory price ended 2026-11-30; standard
   // $4 / $20 from 2026-12-01. Google routes Argon to Carbon from 2026-12-15.
   // Gemini 4 Neon (2026-11-18) and Hydrogen (GA 2026-11-12): no scheduled
   // price change reported.
+  'gemini-helium': { inputPerMillion: 1.50, outputPerMillion: 7.50 },
   'gemini-4-neon': { inputPerMillion: 3.00, outputPerMillion: 15.00 },
   'gemini-4-carbon': { inputPerMillion: 4.00, outputPerMillion: 20.00 },
   'gemini-4-hydrogen': { inputPerMillion: 1.50, outputPerMillion: 7.50 },
   'gemini-4-argon': { inputPerMillion: 4.00, outputPerMillion: 20.00 },
-  'gemini-3.8-flash': { inputPerMillion: 0.75, outputPerMillion: 3.75 },
-  'gemini-3.7-flash': { inputPerMillion: 0.75, outputPerMillion: 3.75 },
-  'gemini-3.6-flash': { inputPerMillion: 0.75, outputPerMillion: 3.75 },
+  'gemini-3.8-flash': { inputPerMillion: 1.50, outputPerMillion: 7.50 },
+  'gemini-3.7-flash': { inputPerMillion: 1.50, outputPerMillion: 7.50 },
+  'gemini-3.6-flash': { inputPerMillion: 1.50, outputPerMillion: 7.50 },
   'gemini-3.5-flash': { inputPerMillion: 0.20, outputPerMillion: 0.80 },
   'gemini-3.5-flash-lite': { inputPerMillion: 0.30, outputPerMillion: 2.50 },
   'gemini-3.1-flash-lite': { inputPerMillion: 0.075, outputPerMillion: 0.30 },
@@ -88,9 +91,24 @@ export const FALLBACK_PRICING: Record<string, ModelPricing> = {
   'gemini-2.5-flash': { inputPerMillion: 0.075, outputPerMillion: 0.30 },
   'gemini-2.0-flash': { inputPerMillion: 0.075, outputPerMillion: 0.30 },
 
-  // Fireworks AI — serverless open-weight catalog (captured 2026-06-28).
+  // Mistral AI and Together AI — models added in the 2027-01-01 refresh.
+  'mistral-5-flash': { inputPerMillion: 0.21, outputPerMillion: 0.60 },
+  'mistral-5-nano': { inputPerMillion: 0.105, outputPerMillion: 0.30 },
+  'deepseek-ai/DeepSeek-V4.1-Flash-1214': { inputPerMillion: 0.24, outputPerMillion: 0.96 },
+  'stepfun-ai/Step-5': { inputPerMillion: 1.00, outputPerMillion: 2.70 },
+  'tencent/Hy4': { inputPerMillion: 0.834, outputPerMillion: 2.501 },
+
+  // Fireworks AI — serverless open-weight catalog (captured 2026-06-28; newest
+  // rows 2027-01-01).
   // Model IDs are namespaced as accounts/fireworks/models/<slug>; kept in
   // sync with cost.rs seed prices. Live values from /api/pricing win.
+  'accounts/fireworks/models/ultramarine-1p5-flash': { inputPerMillion: 0.30, outputPerMillion: 1.00 },
+  'accounts/fireworks/models/kimi-k3p2-flash': { inputPerMillion: 0.30, outputPerMillion: 1.20 },
+  'accounts/fireworks/models/glm-5p4': { inputPerMillion: 1.40, outputPerMillion: 4.40 },
+  'accounts/fireworks/models/minimax-m4': { inputPerMillion: 0.80, outputPerMillion: 3.10 },
+  'accounts/fireworks/models/deepseek-v4p1-flash-1214': { inputPerMillion: 0.15, outputPerMillion: 0.60 },
+  'accounts/fireworks/models/qwen4-max': { inputPerMillion: 1.50, outputPerMillion: 4.50 },
+  'accounts/fireworks/models/hy4-flash': { inputPerMillion: 0.07, outputPerMillion: 0.281 },
   'accounts/fireworks/models/deepseek-v4p1-flash-1017': { inputPerMillion: 0.30, outputPerMillion: 1.20 },
   'accounts/fireworks/models/glm-5p2': { inputPerMillion: 1.40, outputPerMillion: 4.40 },
   'accounts/fireworks/models/kimi-k2p6': { inputPerMillion: 1.20, outputPerMillion: 4.50 },

@@ -43,6 +43,12 @@ const MISTRAL_API_BASE: &str = "https://api.mistral.ai/v1";
 
 /// Supported Mistral models
 const SUPPORTED_MODELS: &[&str] = &[
+    // Mistral 5 Flash / Nano (public preview 2026-12-17; each has a second,
+    // versioned id). Added in the 2027-01-01 refresh.
+    "mistral-5-flash",
+    "mistral-5-0-flash",
+    "mistral-5-nano",
+    "mistral-5-0-nano",
     // Mistral Large 4 (GA 2026-11-05; added in the 2026-11-15 refresh)
     "mistral-large-4",
     "mistral-large-latest",
@@ -909,6 +915,10 @@ mod tests {
     #[test]
     fn test_supports_model() {
         let provider = MistralProvider::new("test-key");
+        assert!(provider.supports_model("mistral-5-flash"));
+        assert!(provider.supports_model("mistral-5-0-flash"));
+        assert!(provider.supports_model("mistral-5-nano"));
+        assert!(provider.supports_model("mistral-5-0-nano"));
         assert!(provider.supports_model("mistral-large-4"));
         assert!(provider.supports_model("mistral-large-latest"));
         assert!(provider.supports_model("codestral-latest"));

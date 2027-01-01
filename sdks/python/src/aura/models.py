@@ -59,6 +59,8 @@ class KnownModels(str, Enum):
     # Anthropic (Claude 5-generation ids carry no date suffix)
     CLAUDE_FABLE_5_2 = "claude-fable-5-2"
     CLAUDE_FABLE_5_1 = "claude-fable-5-1"
+    CLAUDE_OPUS_5_6 = "claude-opus-5-6"
+    CLAUDE_SONNET_5_6 = "claude-sonnet-5-6"
     CLAUDE_OPUS_5_5 = "claude-opus-5-5"
     CLAUDE_SONNET_5_5 = "claude-sonnet-5-5"
     CLAUDE_HAIKU_5_5 = "claude-haiku-5-5"
@@ -70,6 +72,7 @@ class KnownModels(str, Enum):
     CLAUDE_HAIKU_4_5 = "claude-haiku-4-5-20251001"
 
     # Google
+    GEMINI_HELIUM = "gemini-helium"
     GEMINI_4_NEON = "gemini-4-neon"
     GEMINI_4_CARBON = "gemini-4-carbon"
     GEMINI_4_HYDROGEN = "gemini-4-hydrogen"
@@ -81,8 +84,24 @@ class KnownModels(str, Enum):
     GEMINI_3_5_FLASH_LITE = "gemini-3.5-flash-lite"
     GEMINI_3_PRO = "gemini-3-pro-preview"
 
+    # Mistral AI (public preview)
+    MISTRAL_5_FLASH = "mistral-5-flash"
+    MISTRAL_5_NANO = "mistral-5-nano"
+
+    # Together AI — serverless open-weight catalog
+    TOGETHER_DEEPSEEK_V4_1_FLASH_1214 = "deepseek-ai/DeepSeek-V4.1-Flash-1214"
+    TOGETHER_STEP_5 = "stepfun-ai/Step-5"
+    TOGETHER_HY4 = "tencent/Hy4"
+
     # Fireworks AI — serverless open-weight catalog (see gateway issue #209).
     # IDs are namespaced as accounts/fireworks/models/<slug>.
+    FIREWORKS_ULTRAMARINE_1P5_FLASH = "accounts/fireworks/models/ultramarine-1p5-flash"
+    FIREWORKS_KIMI_K3P2_FLASH = "accounts/fireworks/models/kimi-k3p2-flash"
+    FIREWORKS_GLM_5P4 = "accounts/fireworks/models/glm-5p4"
+    FIREWORKS_MINIMAX_M4 = "accounts/fireworks/models/minimax-m4"
+    FIREWORKS_DEEPSEEK_V4P1_FLASH_1214 = "accounts/fireworks/models/deepseek-v4p1-flash-1214"
+    FIREWORKS_QWEN4_MAX = "accounts/fireworks/models/qwen4-max"
+    FIREWORKS_HY4_FLASH = "accounts/fireworks/models/hy4-flash"
     FIREWORKS_DEEPSEEK_V4P1_FLASH = "accounts/fireworks/models/deepseek-v4p1-flash-1017"
     FIREWORKS_GLM_5P2 = "accounts/fireworks/models/glm-5p2"
     FIREWORKS_KIMI_K2P6 = "accounts/fireworks/models/kimi-k2p6"
