@@ -257,7 +257,7 @@ export const AGENT_SYSTEM_PROMPTS = {
 // so the playground is a useful demo without burning the free quota in
 // two requests. Frontier models (Fable/Opus/Sonnet 5, Opus/Sonnet 4.6+,
 // GPT-6/5.6/5.4+, Gemini 3.x Flash/Pro, Mistral Large) are beta-gated.
-// Catalog last refreshed 2026-12-15.
+// Catalog last refreshed 2027-01-01.
 import type { Model } from './types'
 
 export const AVAILABLE_MODELS: Model[] = [
@@ -307,6 +307,8 @@ export const AVAILABLE_MODELS: Model[] = [
   // Anthropic model.
   { id: 'claude-fable-5-2', name: 'Claude Fable 5.2', provider: 'anthropic', tier: 'beta' },
   { id: 'claude-fable-5-1', name: 'Claude Fable 5.1', provider: 'anthropic', tier: 'beta' },
+  { id: 'claude-opus-5-6', name: 'Claude Opus 5.6', provider: 'anthropic', tier: 'beta' },
+  { id: 'claude-sonnet-5-6', name: 'Claude Sonnet 5.6', provider: 'anthropic', tier: 'beta' },
   { id: 'claude-opus-5-5', name: 'Claude Opus 5.5', provider: 'anthropic', tier: 'beta' },
   { id: 'claude-sonnet-5-5', name: 'Claude Sonnet 5.5', provider: 'anthropic', tier: 'beta' },
   { id: 'claude-haiku-5-5', name: 'Claude Haiku 5.5', provider: 'anthropic', tier: 'free' },
@@ -331,6 +333,7 @@ export const AVAILABLE_MODELS: Model[] = [
   // the canonical list at any time.
   // 3.8 / 3.7 / 3.6 Flash and 3.5 Flash-Lite added 2026-09-07 from Google's
   // model docs (GA 2026-09-02 / 08-13 / 07-21).
+  { id: 'gemini-helium', name: 'Gemini Helium', provider: 'google', tier: 'beta' },
   { id: 'gemini-4-neon', name: 'Gemini 4 Neon', provider: 'google', tier: 'beta' },
   { id: 'gemini-4-carbon', name: 'Gemini 4 Carbon', provider: 'google', tier: 'beta' },
   { id: 'gemini-4-hydrogen', name: 'Gemini 4 Hydrogen', provider: 'google', tier: 'beta' },

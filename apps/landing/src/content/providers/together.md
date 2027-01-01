@@ -12,11 +12,15 @@ Aura supports [Together AI](https://together.ai), which hosts a large catalogue 
 The provider's `SUPPORTED_MODELS` list mirrors Together's curated serverless catalogue. A few highlights:
 
 ### Large open-weight models
+- **deepseek-ai/DeepSeek-V4.1-Flash-1214** — Newest DeepSeek V4.1 Flash, cheaper than 1017, 1M context (added 2027-01-01; $0.24 / $0.96 per 1M tokens)
+- **stepfun-ai/Step-5** — StepFun's multimodal model, 1M context (added 2027-01-01; $1.00 / $2.70)
+- **tencent/Hy4** — Tencent's multimodal reasoning model, 1M context (added 2027-01-01; $0.834 / $2.501)
 - **moonshotai/Kimi-K3.1-Pro** — Moonshot's newest long-context model, 1M context (added 2026-11-15; $2.00 / $10.00 per 1M tokens)
 - **deepseek-ai/DeepSeek-V4.1-Flash-1017** — Fast, low-cost DeepSeek V4.1, 1M context (added 2026-11-15; $0.30 / $1.20)
 - **MiniMaxAI/MiniMax-M3.1-Flash** — MiniMax's cheap 1M-context model (added 2026-11-15; $0.15 / $0.60)
 - **meta-llama/Llama-3.3-70B-Instruct-Turbo** — Meta's 70B Llama 3.3 with serving-side acceleration. *Legacy: removed from Together's serverless tier on 2026-10-22 (dedicated endpoints only).*
-- **deepseek-ai/DeepSeek-V4-Pro** — DeepSeek's flagship reasoning model
+- **deepseek-ai/DeepSeek-V4-Pro** — DeepSeek's V4 reasoning model. *Legacy: removed from serverless 2026-08-27.*
+- **Qwen/Qwen3.6-Plus** — *Legacy: Together removes it from serverless on 2027-01-04, with no dedicated-endpoint option.*
 - **Qwen/Qwen3.5-397B-A17B** — Alibaba's MoE model, 397B total / 17B active
 - **moonshotai/Kimi-K2.6** — Moonshot's long-context model
 - **zai-org/GLM-5.1** — Z.AI's GLM-5.1 with strong tool-calling

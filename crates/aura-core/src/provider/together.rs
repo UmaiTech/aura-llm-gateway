@@ -24,9 +24,13 @@ const TOGETHER_API_BASE: &str = "https://api.together.xyz/v1";
 
 // Captured from https://docs.together.ai/docs/serverless/models on 2026-05-21;
 // 2026-11-15 refresh added Kimi K3.1 Pro, DeepSeek V4.1 Flash 1017 and
-// MiniMax M3.1 Flash from the Together changelog.
+// MiniMax M3.1 Flash from the Together changelog; 2027-01-01 refresh added
+// DeepSeek V4.1 Flash 1214, Step 5 and Hy4 from the serverless model table.
 // Keep this curated chat-model subset in sync with CostCalculator pricing.
 const SUPPORTED_MODELS: &[&str] = &[
+    "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "stepfun-ai/Step-5",
+    "tencent/Hy4",
     "moonshotai/Kimi-K3.1-Pro",
     "deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "MiniMaxAI/MiniMax-M3.1-Flash",
@@ -1041,6 +1045,9 @@ mod tests {
         let provider = TogetherProvider::new("test-key");
         assert!(provider.supports_model("meta-llama/Llama-3.3-70B-Instruct-Turbo"));
         assert!(provider.supports_model("deepseek-ai/DeepSeek-V4-Pro"));
+        assert!(provider.supports_model("deepseek-ai/DeepSeek-V4.1-Flash-1214"));
+        assert!(provider.supports_model("stepfun-ai/Step-5"));
+        assert!(provider.supports_model("tencent/Hy4"));
         assert!(provider.supports_model("moonshotai/Kimi-K3.1-Pro"));
         assert!(provider.supports_model("deepseek-ai/DeepSeek-V4.1-Flash-1017"));
         assert!(provider.supports_model("MiniMaxAI/MiniMax-M3.1-Flash"));

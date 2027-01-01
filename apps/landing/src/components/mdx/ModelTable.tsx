@@ -45,9 +45,11 @@ const FALLBACK_MODELS: Model[] = [
   { id: 'o3-mini', name: 'o3-mini (reasoning)', provider: 'openai', inputPrice: 1.1, outputPrice: 4.4, contextWindow: 200000, streaming: true, functionCalling: true, vision: false },
   { id: 'gpt-4o', name: 'GPT-4o (legacy)', provider: 'openai', inputPrice: 2.5, outputPrice: 10.0, contextWindow: 128000, streaming: true, functionCalling: true, vision: true },
   { id: 'gpt-4o-mini', name: 'GPT-4o Mini (legacy)', provider: 'openai', inputPrice: 0.15, outputPrice: 0.6, contextWindow: 128000, streaming: true, functionCalling: true, vision: true },
-  // Anthropic — 2026 lineup (refreshed 2026-11-15)
+  // Anthropic — 2026 lineup (refreshed 2027-01-01)
   { id: 'claude-fable-5-2', name: 'Claude Fable 5.2', provider: 'anthropic', inputPrice: 8.0, outputPrice: 40.0, contextWindow: 1000000, streaming: true, functionCalling: true, vision: true },
   { id: 'claude-fable-5-1', name: 'Claude Fable 5.1', provider: 'anthropic', inputPrice: 10.0, outputPrice: 50.0, contextWindow: 1000000, streaming: true, functionCalling: true, vision: true },
+  { id: 'claude-opus-5-6', name: 'Claude Opus 5.6', provider: 'anthropic', inputPrice: 4.0, outputPrice: 20.0, contextWindow: 1000000, streaming: true, functionCalling: true, vision: true },
+  { id: 'claude-sonnet-5-6', name: 'Claude Sonnet 5.6', provider: 'anthropic', inputPrice: 2.0, outputPrice: 10.0, contextWindow: 1000000, streaming: true, functionCalling: true, vision: true },
   { id: 'claude-opus-5-5', name: 'Claude Opus 5.5', provider: 'anthropic', inputPrice: 4.0, outputPrice: 20.0, contextWindow: 1000000, streaming: true, functionCalling: true, vision: true },
   { id: 'claude-sonnet-5-5', name: 'Claude Sonnet 5.5', provider: 'anthropic', inputPrice: 2.0, outputPrice: 10.0, contextWindow: 1000000, streaming: true, functionCalling: true, vision: true },
   { id: 'claude-haiku-5-5', name: 'Claude Haiku 5.5', provider: 'anthropic', inputPrice: 0.1, outputPrice: 0.5, contextWindow: 1000000, streaming: true, functionCalling: true, vision: true },
@@ -62,13 +64,14 @@ const FALLBACK_MODELS: Model[] = [
   { id: 'claude-haiku-4-5-20251001', name: 'Claude Haiku 4.5', provider: 'anthropic', inputPrice: 1.0, outputPrice: 5.0, contextWindow: 200000, streaming: true, functionCalling: true, vision: true },
   // Google — ids match the gateway's SUPPORTED_MODELS (the old bare
   // 'gemini-3-pro' / 'gemini-3-flash' ids do not exist upstream).
+  { id: 'gemini-helium', name: 'Gemini Helium', provider: 'google', inputPrice: 1.5, outputPrice: 7.5, contextWindow: 1048576, streaming: true, functionCalling: true, vision: true },
   { id: 'gemini-4-neon', name: 'Gemini 4 Neon', provider: 'google', inputPrice: 3.0, outputPrice: 15.0, contextWindow: 1048576, streaming: true, functionCalling: true, vision: true },
   { id: 'gemini-4-carbon', name: 'Gemini 4 Carbon', provider: 'google', inputPrice: 4.0, outputPrice: 20.0, contextWindow: 1048576, streaming: true, functionCalling: true, vision: true },
   { id: 'gemini-4-hydrogen', name: 'Gemini 4 Hydrogen', provider: 'google', inputPrice: 1.5, outputPrice: 7.5, contextWindow: 1048576, streaming: true, functionCalling: true, vision: true },
   { id: 'gemini-4-argon', name: 'Gemini 4 Argon', provider: 'google', inputPrice: 4.0, outputPrice: 20.0, contextWindow: 1000000, streaming: true, functionCalling: true, vision: true },
-  { id: 'gemini-3.8-flash', name: 'Gemini 3.8 Flash', provider: 'google', inputPrice: 0.75, outputPrice: 3.75, contextWindow: 1000000, streaming: true, functionCalling: true, vision: true },
-  { id: 'gemini-3.7-flash', name: 'Gemini 3.7 Flash', provider: 'google', inputPrice: 0.75, outputPrice: 3.75, contextWindow: 1000000, streaming: true, functionCalling: true, vision: true },
-  { id: 'gemini-3.6-flash', name: 'Gemini 3.6 Flash', provider: 'google', inputPrice: 0.75, outputPrice: 3.75, contextWindow: 1000000, streaming: true, functionCalling: true, vision: true },
+  { id: 'gemini-3.8-flash', name: 'Gemini 3.8 Flash', provider: 'google', inputPrice: 1.5, outputPrice: 7.5, contextWindow: 1000000, streaming: true, functionCalling: true, vision: true },
+  { id: 'gemini-3.7-flash', name: 'Gemini 3.7 Flash', provider: 'google', inputPrice: 1.5, outputPrice: 7.5, contextWindow: 1000000, streaming: true, functionCalling: true, vision: true },
+  { id: 'gemini-3.6-flash', name: 'Gemini 3.6 Flash', provider: 'google', inputPrice: 1.5, outputPrice: 7.5, contextWindow: 1000000, streaming: true, functionCalling: true, vision: true },
   { id: 'gemini-3.5-flash-lite', name: 'Gemini 3.5 Flash Lite', provider: 'google', inputPrice: 0.3, outputPrice: 2.5, contextWindow: 1000000, streaming: true, functionCalling: true, vision: true },
   { id: 'gemini-3-pro-preview', name: 'Gemini 3 Pro (preview)', provider: 'google', inputPrice: 2.5, outputPrice: 10.0, contextWindow: 1000000, streaming: true, functionCalling: true, vision: true },
   { id: 'gemini-3-flash-preview', name: 'Gemini 3 Flash (preview)', provider: 'google', inputPrice: 0.15, outputPrice: 0.6, contextWindow: 1000000, streaming: true, functionCalling: true, vision: true },

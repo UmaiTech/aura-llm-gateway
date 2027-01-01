@@ -32,6 +32,11 @@ const GEMINI_API_BASE: &str = "https://generativelanguage.googleapis.com/v1beta"
 /// whose `supportedGenerationMethods` includes `generateContent`,
 /// drop anything not returned.
 ///
+/// 2027-01-01 refresh: added `gemini-helium` (GA 2026-12-18, id and
+/// `generateContent` support from Google's model page and release notes; no
+/// GOOGLE_API_KEY on hand, so not yet checked against models.list). Google
+/// dropped the "4" from the id: there is no `gemini-4-helium`.
+///
 /// 2026-12-15 refresh: added `gemini-4-neon` (released 2026-11-18) and
 /// `gemini-4-carbon` (GA 2026-11-10), ids from third-party API guides and
 /// Google's Neon model card; no GOOGLE_API_KEY on hand, so not yet checked
@@ -51,6 +56,8 @@ const GEMINI_API_BASE: &str = "https://generativelanguage.googleapis.com/v1beta"
 /// Google's model docs / release notes. That refresh had no API key on
 /// hand, so re-run the models.list check above before relying on them.
 const SUPPORTED_MODELS: &[&str] = &[
+    // Gemini Helium (successor to Gemini 4 Hydrogen; id has no version number)
+    "gemini-helium",
     // Gemini 4 family
     "gemini-4-neon",
     "gemini-4-carbon",
@@ -1297,6 +1304,7 @@ mod tests {
         assert!(provider.supports_model("gemini-4-hydrogen"));
         assert!(provider.supports_model("gemini-4-neon"));
         assert!(provider.supports_model("gemini-4-carbon"));
+        assert!(provider.supports_model("gemini-helium"));
         assert!(provider.supports_model("gemini-pro-latest"));
         assert!(!provider.supports_model("gpt-4"));
         assert!(!provider.supports_model("claude-3-opus"));

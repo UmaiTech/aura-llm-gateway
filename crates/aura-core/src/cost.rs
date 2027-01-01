@@ -333,7 +333,7 @@ impl CostCalculator {
         );
 
         // =================================================================
-        // Anthropic pricing (as of November 2026)
+        // Anthropic pricing (as of January 2027)
         // =================================================================
 
         // Claude Fable 5.x (2026 — top tier). Fable 5.2 (2026-11-09) is
@@ -352,18 +352,28 @@ impl CostCalculator {
             ModelPricing::new(10.00, 50.00).with_cached(1.00),
         );
 
+        // Claude 5.6 family (2026-12-21): same prices as the 5.5 models, cache
+        // reads at 5% of input.
+        pricing.insert(
+            "claude-opus-5-6".to_string(),
+            ModelPricing::new(4.00, 20.00).with_cached(0.20),
+        );
+        pricing.insert(
+            "claude-sonnet-5-6".to_string(),
+            ModelPricing::new(2.00, 10.00).with_cached(0.10),
+        );
+
         // Claude 5.5 family (2026 — Opus 5.5 2026-09-22, Sonnet 5.5 2026-09-28,
         // Haiku 5.5 2026-10-07). Haiku 5.5 is $0.10 / $0.50 for prompts up to
         // 100K tokens ($0.50 / $2.50 above); the seed uses the standard tier.
-        // Its cache-read rate is not published in the sources we checked, so
-        // the usual 10% of input is assumed.
+        // Cache reads are 5% of input on Opus and Sonnet 5.5, 10% on Haiku 5.5.
         pricing.insert(
             "claude-opus-5-5".to_string(),
             ModelPricing::new(4.00, 20.00).with_cached(0.20),
         );
         pricing.insert(
             "claude-sonnet-5-5".to_string(),
-            ModelPricing::new(2.00, 10.00).with_cached(0.20),
+            ModelPricing::new(2.00, 10.00).with_cached(0.10),
         );
         pricing.insert(
             "claude-haiku-5-5".to_string(),
@@ -492,6 +502,13 @@ impl CostCalculator {
         // and updating $/MTok from https://ai.google.dev/pricing.
         // =================================================================
 
+        // Gemini Helium (GA 2026-12-18; prices as of January 2027). Same price
+        // as Gemini 4 Hydrogen, which it succeeds; implicit caching only.
+        pricing.insert(
+            "gemini-helium".to_string(),
+            ModelPricing::new(1.50, 7.50).with_cached(0.075),
+        );
+
         // Gemini 4 Neon (2026-11-18) and Gemini 4 Carbon (GA 2026-11-10);
         // prices as of December 2026. Carbon's introductory rate ended
         // 2026-11-30; $4.00 / $20.00 is the standard rate from 2026-12-01.
@@ -520,20 +537,20 @@ impl CostCalculator {
         );
 
         // Gemini 3.6 / 3.7 / 3.8 Flash (GA 2026-07-21 / 08-13 / 09-02) and
-        // 3.5 Flash-Lite (GA 2026-07-21). The Flash rows are Google's
-        // introductory price through 2026-12-31; the standard rate from
-        // 2027-01-01 is $1.50 / $7.50.
+        // 3.5 Flash-Lite (GA 2026-07-21). The Flash rows are the standard rate
+        // as of January 2027; Google's introductory $0.75 / $3.75 ended
+        // 2026-12-31.
         pricing.insert(
             "gemini-3.8-flash".to_string(),
-            ModelPricing::new(0.75, 3.75).with_cached(0.075),
+            ModelPricing::new(1.50, 7.50).with_cached(0.15),
         );
         pricing.insert(
             "gemini-3.7-flash".to_string(),
-            ModelPricing::new(0.75, 3.75).with_cached(0.075),
+            ModelPricing::new(1.50, 7.50).with_cached(0.15),
         );
         pricing.insert(
             "gemini-3.6-flash".to_string(),
-            ModelPricing::new(0.75, 3.75).with_cached(0.075),
+            ModelPricing::new(1.50, 7.50).with_cached(0.15),
         );
         pricing.insert(
             "gemini-3.5-flash-lite".to_string(),
@@ -615,9 +632,29 @@ impl CostCalculator {
         );
 
         // =================================================================
-        // Mistral AI pricing (as of May 2026; Large 4 as of November 2026)
+        // Mistral AI pricing (as of May 2026; Large 4 as of November 2026,
+        // Mistral 5 as of January 2027)
         // Source: https://mistral.ai/technology/#pricing
         // =================================================================
+
+        // Mistral 5 Flash / Nano (public preview 2026-12-17), from their
+        // docs.mistral.ai model pages. Preview rates may change at GA.
+        pricing.insert(
+            "mistral-5-flash".to_string(),
+            ModelPricing::new(0.21, 0.60).with_cached(0.025),
+        );
+        pricing.insert(
+            "mistral-5-0-flash".to_string(),
+            ModelPricing::new(0.21, 0.60).with_cached(0.025),
+        );
+        pricing.insert(
+            "mistral-5-nano".to_string(),
+            ModelPricing::new(0.105, 0.30).with_cached(0.0125),
+        );
+        pricing.insert(
+            "mistral-5-0-nano".to_string(),
+            ModelPricing::new(0.105, 0.30).with_cached(0.0125),
+        );
 
         // Mistral Large 4 (GA 2026-11-05), from its docs.mistral.ai model page.
         pricing.insert(
@@ -661,21 +698,35 @@ impl CostCalculator {
 
         // =================================================================
         // Together AI serverless chat pricing (captured 2026-05-21; new rows
-        // as of November 2026 from https://docs.together.ai/docs/changelog)
+        // as of January 2027 from the serverless model table)
         // Source: https://docs.together.ai/docs/serverless/models
         // =================================================================
 
+        // DeepSeek V4.1 Flash 1214 (2026-12-15), Step 5 (2026-12-02), Hy4
+        // (2026-11-19). The `-fast` and `-spot` variants are priced differently
+        // and are not in SUPPORTED_MODELS.
+        pricing.insert(
+            "deepseek-ai/DeepSeek-V4.1-Flash-1214".to_string(),
+            ModelPricing::new(0.24, 0.96).with_cached(0.0048),
+        );
+        pricing.insert(
+            "stepfun-ai/Step-5".to_string(),
+            ModelPricing::new(1.00, 2.70).with_cached(0.10),
+        );
+        pricing.insert(
+            "tencent/Hy4".to_string(),
+            ModelPricing::new(0.834, 2.501).with_cached(0.042),
+        );
+
         // Kimi K3.1 Pro (2026-11-05), DeepSeek V4.1 Flash 1017 (2026-10-18),
-        // MiniMax M3.1 Flash (2026-10-22). Together publishes a cache-read
-        // rate only for MiniMax M3.1 Flash ($0.015); the other two assume the
-        // usual 10% of input.
+        // MiniMax M3.1 Flash (2026-10-22).
         pricing.insert(
             "moonshotai/Kimi-K3.1-Pro".to_string(),
             ModelPricing::new(2.00, 10.00).with_cached(0.20),
         );
         pricing.insert(
             "deepseek-ai/DeepSeek-V4.1-Flash-1017".to_string(),
-            ModelPricing::new(0.30, 1.20).with_cached(0.03),
+            ModelPricing::new(0.30, 1.20).with_cached(0.006),
         );
         pricing.insert(
             "MiniMaxAI/MiniMax-M3.1-Flash".to_string(),
@@ -759,6 +810,38 @@ impl CostCalculator {
         // Source: https://fireworks.ai/pricing (issue #209)
         // Model IDs are namespaced as accounts/fireworks/models/<slug>.
         // =================================================================
+
+        // Added in the 2027-01-01 refresh: Standard-tier rates as of January
+        // 2027 from https://docs.fireworks.ai/serverless/pricing. Priority,
+        // Flex, Spot and US-only serving are priced differently.
+        pricing.insert(
+            "accounts/fireworks/models/ultramarine-1p5-flash".to_string(),
+            ModelPricing::new(0.30, 1.00).with_cached(0.03),
+        );
+        pricing.insert(
+            "accounts/fireworks/models/kimi-k3p2-flash".to_string(),
+            ModelPricing::new(0.30, 1.20).with_cached(0.006),
+        );
+        pricing.insert(
+            "accounts/fireworks/models/glm-5p4".to_string(),
+            ModelPricing::new(1.40, 4.40).with_cached(0.26),
+        );
+        pricing.insert(
+            "accounts/fireworks/models/minimax-m4".to_string(),
+            ModelPricing::new(0.80, 3.10).with_cached(0.05),
+        );
+        pricing.insert(
+            "accounts/fireworks/models/deepseek-v4p1-flash-1214".to_string(),
+            ModelPricing::new(0.15, 0.60).with_cached(0.003),
+        );
+        pricing.insert(
+            "accounts/fireworks/models/qwen4-max".to_string(),
+            ModelPricing::new(1.50, 4.50).with_cached(0.075),
+        );
+        pricing.insert(
+            "accounts/fireworks/models/hy4-flash".to_string(),
+            ModelPricing::new(0.07, 0.281).with_cached(0.003),
+        );
 
         // DeepSeek V4.1 Flash 1017 (2026-10-19; as of November 2026). The
         // `-us` router and `-ultrafast` variants are priced higher and are
@@ -1183,6 +1266,50 @@ mod tests {
         // gemini-4-neon: (1000/1M * 3.00) + (500/1M * 15.00) = 0.003 + 0.0075
         let cost = calculator.calculate_cost("gemini-4-neon", 1000, 500, None, None);
         assert!((cost.unwrap() - 0.0105).abs() < 0.00001);
+    }
+
+    #[test]
+    fn test_cost_calculator_january_2027_models() {
+        // Every id added in the 2027-01-01 catalog refresh must have a
+        // seed price so cost tracking never silently reports $0 for them.
+        let calculator = CostCalculator::new();
+        for model in [
+            "claude-opus-5-6",
+            "claude-sonnet-5-6",
+            "gemini-helium",
+            "mistral-5-flash",
+            "mistral-5-0-flash",
+            "mistral-5-nano",
+            "mistral-5-0-nano",
+            "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+            "stepfun-ai/Step-5",
+            "tencent/Hy4",
+            "accounts/fireworks/models/ultramarine-1p5-flash",
+            "accounts/fireworks/models/kimi-k3p2-flash",
+            "accounts/fireworks/models/glm-5p4",
+            "accounts/fireworks/models/minimax-m4",
+            "accounts/fireworks/models/deepseek-v4p1-flash-1214",
+            "accounts/fireworks/models/qwen4-max",
+            "accounts/fireworks/models/hy4-flash",
+        ] {
+            let pricing = calculator
+                .get_pricing(model)
+                .unwrap_or_else(|| panic!("missing seed pricing for {model}"));
+            assert!(
+                pricing.cached_input_per_million.is_some(),
+                "missing cached-input price for {model}"
+            );
+        }
+        // claude-opus-5-6: (1000/1M * 4.00) + (500/1M * 20.00) = 0.004 + 0.01
+        let cost = calculator.calculate_cost("claude-opus-5-6", 1000, 500, None, None);
+        assert!((cost.unwrap() - 0.014).abs() < 0.00001);
+        // gemini-helium: (1000/1M * 1.50) + (500/1M * 7.50) = 0.0015 + 0.00375
+        let cost = calculator.calculate_cost("gemini-helium", 1000, 500, None, None);
+        assert!((cost.unwrap() - 0.00525).abs() < 0.00001);
+        // Google's introductory Flash rate ended 2026-12-31, so 3.8 Flash now
+        // costs the same as Helium.
+        let cost = calculator.calculate_cost("gemini-3.8-flash", 1000, 500, None, None);
+        assert!((cost.unwrap() - 0.00525).abs() < 0.00001);
     }
 
     #[test]

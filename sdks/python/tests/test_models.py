@@ -33,6 +33,28 @@ def test_fireworks_catalog_exposed() -> None:
     assert KnownModels.GPT_6_2_SOL == "gpt-6.2-sol"
     assert KnownModels.GEMINI_4_NEON == "gemini-4-neon"
     assert KnownModels.GEMINI_4_CARBON == "gemini-4-carbon"
+    # January 2027 catalog refresh
+    assert KnownModels.CLAUDE_OPUS_5_6 == "claude-opus-5-6"
+    assert KnownModels.CLAUDE_SONNET_5_6 == "claude-sonnet-5-6"
+    assert KnownModels.GEMINI_HELIUM == "gemini-helium"
+    assert KnownModels.MISTRAL_5_FLASH == "mistral-5-flash"
+    assert KnownModels.MISTRAL_5_NANO == "mistral-5-nano"
+    assert KnownModels.TOGETHER_DEEPSEEK_V4_1_FLASH_1214 == "deepseek-ai/DeepSeek-V4.1-Flash-1214"
+    assert KnownModels.TOGETHER_STEP_5 == "stepfun-ai/Step-5"
+    assert KnownModels.TOGETHER_HY4 == "tencent/Hy4"
+    assert (
+        KnownModels.FIREWORKS_ULTRAMARINE_1P5_FLASH
+        == "accounts/fireworks/models/ultramarine-1p5-flash"
+    )
+    assert KnownModels.FIREWORKS_KIMI_K3P2_FLASH == "accounts/fireworks/models/kimi-k3p2-flash"
+    assert KnownModels.FIREWORKS_GLM_5P4 == "accounts/fireworks/models/glm-5p4"
+    assert KnownModels.FIREWORKS_MINIMAX_M4 == "accounts/fireworks/models/minimax-m4"
+    assert (
+        KnownModels.FIREWORKS_DEEPSEEK_V4P1_FLASH_1214
+        == "accounts/fireworks/models/deepseek-v4p1-flash-1214"
+    )
+    assert KnownModels.FIREWORKS_QWEN4_MAX == "accounts/fireworks/models/qwen4-max"
+    assert KnownModels.FIREWORKS_HY4_FLASH == "accounts/fireworks/models/hy4-flash"
     assert KnownModels.GEMINI_3_8_FLASH == "gemini-3.8-flash"
     assert KnownModels.FIREWORKS_GPT_OSS_20B == "accounts/fireworks/models/gpt-oss-20b"
 

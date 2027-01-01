@@ -27,10 +27,18 @@ const FIREWORKS_API_BASE: &str = "https://api.fireworks.ai/inference/v1";
 
 // Curated chat-model subset from the Fireworks serverless catalog
 // (https://fireworks.ai/models), captured 2026-06-28; DeepSeek V4.1 Flash
-// 1017 added 2026-11-15 from the Fireworks changelog. Fireworks model IDs are
+// 1017 added 2026-11-15 from the Fireworks changelog; the seven models above it
+// added 2027-01-01 from the serverless pricing table. Fireworks model IDs are
 // namespaced as `accounts/fireworks/models/<slug>`. Keep in sync with
 // CostCalculator pricing.
 const SUPPORTED_MODELS: &[&str] = &[
+    "accounts/fireworks/models/ultramarine-1p5-flash",
+    "accounts/fireworks/models/kimi-k3p2-flash",
+    "accounts/fireworks/models/glm-5p4",
+    "accounts/fireworks/models/minimax-m4",
+    "accounts/fireworks/models/deepseek-v4p1-flash-1214",
+    "accounts/fireworks/models/qwen4-max",
+    "accounts/fireworks/models/hy4-flash",
     "accounts/fireworks/models/deepseek-v4p1-flash-1017",
     "accounts/fireworks/models/glm-5p2",
     "accounts/fireworks/models/kimi-k2p6",
@@ -1014,6 +1022,13 @@ mod tests {
         assert!(provider.supports_model("accounts/fireworks/models/glm-5p2"));
         assert!(provider.supports_model("accounts/fireworks/models/kimi-k2p6"));
         assert!(provider.supports_model("accounts/fireworks/models/deepseek-v4p1-flash-1017"));
+        assert!(provider.supports_model("accounts/fireworks/models/ultramarine-1p5-flash"));
+        assert!(provider.supports_model("accounts/fireworks/models/kimi-k3p2-flash"));
+        assert!(provider.supports_model("accounts/fireworks/models/glm-5p4"));
+        assert!(provider.supports_model("accounts/fireworks/models/minimax-m4"));
+        assert!(provider.supports_model("accounts/fireworks/models/deepseek-v4p1-flash-1214"));
+        assert!(provider.supports_model("accounts/fireworks/models/qwen4-max"));
+        assert!(provider.supports_model("accounts/fireworks/models/hy4-flash"));
         assert!(!provider.supports_model("gpt-4o"));
     }
 
